@@ -8,7 +8,7 @@
 <meta name="description" content="Tiffany Aziz · Short-form video editor & social content lead · Manchester, UK">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Imbue:wght@600;700&family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Architects+Daughter&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Imbue:wght@600;700&family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Architects+Daughter&family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, confident, a little cheeky — a portfolio that phones the recruiter.
    IDEA: an incoming call. PICTURE: the glossy maroon call card.
@@ -159,6 +159,14 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:700px){.tlpp{margin-left:auto;padding:8px 14px 8px 11px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tlpp[aria-pressed="true"]{animation:none}}
 @media(max-width:600px){.bpnext button b{font-size:20px!important;line-height:1.15}.bpnext button{min-width:0;max-width:50%}}
+.bp[data-theme="cc"]{--t1:#c9a15a;--t2:#0e0e0e;--t3:#f6f4ef;--t4:#c9a15a;--t5:#2b2b2b;--t6:#000;--bf:Barlow,Inter,sans-serif;--hf:Oswald,Impact,sans-serif;--hw:700;--hls:.02em;--htt:uppercase;--tf:500 clamp(17px,1.5vw,21px)/1.45 Barlow,sans-serif;--skf:Oswald,sans-serif}
+.bp[data-theme="cc"] .bplab,.bp[data-theme="cc"] .bpwork h2 em{color:#9a7634}
+.bp[data-theme="cc"] .win h3,.bp[data-theme="cc"] .hrole b,.bp[data-theme="cc"] .bpnext b{font-family:var(--hf);font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:20px}
+.bp[data-theme="cc"] .winn{color:var(--t1)}
+.bp[data-theme="cc"] .win:nth-child(even) .winn{background:var(--t1);color:var(--t6)}
+.bp[data-theme="cc"] .bpav.img{background:#000}
+.bp[data-theme="cc"] .bpph:nth-child(1){left:0;top:6%;width:64%;--ar:4/3;--r:-6deg;z-index:1}
+.bp[data-theme="cc"] .bpph:nth-child(2){left:auto;right:0;top:44%;width:60%;--ar:4/3;--r:5deg;z-index:2}
 .bp[data-theme="nlpt"]{--t1:#f0c623;--t2:#121212;--t3:#f6f3ea;--t4:#f0c623;--t5:#3a3a3a;--t6:#0b0b0b;--bf:Montserrat,Inter,sans-serif;--hf:Cinzel,"Playfair Display",Georgia,serif;--hw:700;--hls:.04em;--htt:uppercase;--tf:500 clamp(17px,1.5vw,21px)/1.45 Montserrat,sans-serif;--skf:Montserrat,sans-serif}
 .bp[data-theme="nlpt"] .bplab,.bp[data-theme="nlpt"] .bpwork h2 em{color:#b8901a}
 .bp[data-theme="nlpt"] .fxres .bps:nth-child(3) b,.bp[data-theme="nlpt"] .fxres .bps:nth-child(3) span{color:var(--t6)}
@@ -345,7 +353,7 @@ a.clip{text-decoration:none;cursor:pointer}
     <div>
       
       <h2 class="h3 split" id="aboutH">Hi, I'm <em>Tiff.</em></h2>
-      <p class="bio rv">I make content that inspires people to move, explore and connect, through travel, wellness and community-driven stories. I started out in fitness and health promotion before moving into content, which is why wellness and active travel run through everything I make. I care most about making work that feels meaningful and human.</p>
+      <p class="bio rv">I make the kind of content that gets people off the sofa: out exploring, moving more and finding their people. I started out in fitness and health promotion (yes, I used to hold the boxing pads), so wellness and active travel sneak into everything I make. My favourite work is the stuff that feels human, a little bit fun and actually worth stopping the scroll for.</p>
       <div class="stories rv" id="stories">
         <p class="hlab">Story highlights · how I work</p>
         <div class="hls" role="tablist" aria-label="How I work">
@@ -1011,7 +1019,19 @@ heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","bra
    d:"Social content for a baking brand.", role:"Freelance content editing.",
    ov:"I'm currently creating content for Bakes by Adela on Instagram.", br:"", did:"", res:"", soon:true,
    link:{href:"https://www.instagram.com/bakesbyadela/", label:"See it on Instagram ↗"}},
-  {n:"Conestoga College", a:"Conestoga", b:"College", keys:["Student wellness","Educational campaigns","Instagram"], cat:"cc", catL:"Health promoter & content creator · Sept 2021 – Dec 2023", c:"#123a66", t:"#fffdfa",
+  {n:"Conestoga College", a:"Conestoga", b:"College", theme:"cc", heroC:"#0e0e0e", heroT:"#ffffff", logo:"logos/cc.png", pics:["brands/cc/p1.jpg","brands/cc/p2.jpg"],
+   stats:[["5,368","views on the Rec Centre reel"], ["428","likes on that reel"]],
+   results:1,
+   parts:[
+    {h:"Rec Centre comeback", w:"A walk-through reel inviting students back to the Rec Centre hit 5,368 views and 428 likes.", u:"https://www.instagram.com/reel/CivHQHBpl30/", ul:"Watch the reel"},
+    {h:"Programme promotion", w:"Promoted fitness classes, wellness programmes, drop-in sports and intramurals to students."},
+    {h:"Educational campaigns", w:"Created educational health and wellness content with the marketing and communications teams."},
+    {h:"Team leadership", w:"Led and mentored a team of health promoters."}
+   ],
+   featured:[
+    {q:"Our recreation activities are back", u:"https://www.instagram.com/reel/CivHQHBpl30/", meta:"Sept 2022 · Reel", v:"brands/cc/rec.mp4", poster:"brands/cc/rec.jpg", pill:"5,368 views", m:[["5,368","views"],["428","likes"],["0","comments"]], why:"A first-person walk from the front doors into the Rec Centre, ending on everything students could sign up for."}
+   ],
+   keys:["Student wellness","Educational campaigns","Instagram"], cat:"cc", catL:"Health promoter & content creator · Sept 2021 – Dec 2023", c:"#123a66", t:"#fffdfa",
    d:"Campus wellness content for a large college community.", role:"Created educational social content for health and wellness programmes with the marketing and communications teams, and led a team of health promoters.",
    tag:"Creating a healthier, more connected student experience.",
    ov:"A campus wellness initiative supporting students' physical and mental wellbeing through fitness programming, outreach and digital campaigns.",
@@ -1508,7 +1528,7 @@ $("#mAcc").onclick = () => { beep(); hideMini(); openCase(miniI); };
 addEventListener("keydown", e => { if (e.key === "Escape") hideMini(); });
 
 /* ===== story highlights ===== */
-{ const ST = [["01 · Brief","Start with the idea and the audience."],["02 · Shoot","On set, or directing remotely."],["03 · Edit","Hook them in the first second."],["04 · Post & learn","Check the numbers, then try again."]];
+{ const ST = [["01 · Brief","Start with the idea and the audience."],["02 · Shoot","On set, or directing remotely."],["03 · Edit","Hook them in the first second."],["04 · Post & learn","See what landed, then make the next one even better."]];
   const hls = $$(".hl"), bars = $$(".sbars i"), DUR = 4200; let cur = 0, t = 0, last = performance.now(), paused = false, seen = false;
   const go = i => { cur = i; t = 0; hls.forEach((h, k) => { h.classList.toggle("on", k === i); h.setAttribute("aria-selected", k === i); }); $("#sstep").textContent = ST[i][0]; const tx = $("#stxt"); tx.textContent = ST[i][1]; tx.style.animation = "none"; tx.offsetWidth; tx.style.animation = ""; };
   hls.forEach((h, k) => h.addEventListener("click", () => go(k)));

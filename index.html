@@ -132,8 +132,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .win{position:relative;padding:22px 22px 24px;border-radius:22px;background:var(--t3,#e8eef8);color:var(--t6,var(--ink));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .win:hover{transform:translateY(-4px)}
-.wn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--t2,#1f3a6e);color:var(--t4,#fff);font:600 13px/1 var(--bf,Poppins),sans-serif}
-.win:nth-child(even) .wn{background:var(--t1,#2a6aaa);color:#fff}
+.winn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--t2,#1f3a6e);color:var(--t4,#fff);font:600 13px/1 var(--bf,Poppins),sans-serif}
+.win:nth-child(even) .winn{background:var(--t1,#2a6aaa);color:#fff}
 .win h3{margin:14px 0 6px;font:600 19px/1.2 var(--bf,Poppins),sans-serif;letter-spacing:-.015em}
 .bp[data-theme="atd"] .win h3,.bp[data-theme="atd"] .hrole b,.bp[data-theme="atd"] .bpnext b{font-family:var(--hf);font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-size:22px}
 .win p{margin:0;font:500 15px/1.45 var(--bf,Poppins),sans-serif;opacity:.85}
@@ -142,15 +142,23 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .bp[data-theme="atd"] .bpv:nth-child(3n){background:radial-gradient(120% 90% at 50% 0%,var(--t1),var(--t5) 55%,var(--t6))}
 .bp[data-theme="atd"] .bpph{border-radius:4px}
 .bp[data-theme="atd"] .fxres .bps:nth-child(4){background:var(--t5)}
-.bp[data-theme="atd"] .wn{color:#fff}
+.bp[data-theme="atd"] .winn{color:#fff}
 .fxo{position:absolute;z-index:5;right:60px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);transition:transform .2s,background .2s}
 .fxo svg{width:18px;fill:none;stroke:var(--t6,#023a38);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .fxo:hover{transform:scale(1.08);background:var(--t4,#fff)}.fxo:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .fx.open .fxo{opacity:0;pointer-events:none}
-.wl{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px}.wl:hover{opacity:1}
+.winl{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px}.winl:hover{opacity:1}
 .ttip.tap{pointer-events:auto;align-items:center}
 .ttgo{flex:none;align-self:center;width:40px;height:40px;border-radius:50%;background:var(--wine,#123a66);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
 .ttgo svg{width:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tlpp{display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:9px 18px 9px 14px;border:0;border-radius:99px;background:var(--blue);color:#fff;font:700 14px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(47,128,237,.25),0 8px 18px -8px rgba(47,128,237,.7);transition:transform .2s,box-shadow .2s}
+.tlpp:hover{transform:scale(1.05)}.tlpp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tlpp svg{width:16px;height:16px;fill:#fff}.tlpp .iy{display:none}.tlpp[aria-pressed="true"] .ip{display:none}.tlpp[aria-pressed="true"] .iy{display:block}
+.tlpp[aria-pressed="true"]{animation:tlppulse 1.6s ease-in-out infinite}
+@keyframes tlppulse{50%{box-shadow:0 0 0 7px rgba(47,128,237,.18),0 8px 18px -8px rgba(47,128,237,.7)}}
+@media(max-width:700px){.tlpp{margin-left:auto;padding:8px 14px 8px 11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tlpp[aria-pressed="true"]{animation:none}}
+@media(max-width:600px){.bpnext button b{font-size:20px!important;line-height:1.15}.bpnext button{min-width:0;max-width:50%}}
 </style>
 </head>
 <body>
@@ -314,7 +322,7 @@ a.clip{text-decoration:none;cursor:pointer}
   <div class="tlhd"><h2 class="tlh">What's on my <em>timeline</em>?</h2></div>
 <section class="tl" aria-label="Skills and tools, shown as an editing timeline">
   <div class="tltab" aria-hidden="true"><span>Assembly</span><span class="on">tiff_social_reel_FINAL_v7<b>×</b></span><span>Selects</span></div>
-  <div class="tlbar" aria-hidden="true"><span class="tc" id="tc">00:00:00:00</span><span class="tools"><i class="on"><svg viewBox="0 0 16 16"><path d="M3 2l9 6-4 1-2 4z"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4 2v5a4 4 0 0 0 8 0V2M4 4h2M10 4h2"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M6 6a2 2 0 1 0-2 2l9 6M6 10a2 2 0 1 1-2-2l9-6"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M8 2l2 4-2 8-2-8z"/></svg></i></span><span class="tg"><span>9:16</span><span>29.97 fps</span><span>3840×2160</span></span></div>
+  <div class="tlbar"><span class="tc" id="tc" aria-hidden="true">00:00:00:00</span><span class="tools" aria-hidden="true"><i class="on"><svg viewBox="0 0 16 16"><path d="M3 2l9 6-4 1-2 4z"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4 2v5a4 4 0 0 0 8 0V2M4 4h2M10 4h2"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M6 6a2 2 0 1 0-2 2l9 6M6 10a2 2 0 1 1-2-2l9-6"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M8 2l2 4-2 8-2-8z"/></svg></i></span><span class="tg"><span>9:16</span><span>29.97 fps</span><span>3840×2160</span></span><button type="button" class="tlpp" aria-pressed="false" aria-label="Pause the timeline"><svg class="ip" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="iy" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></svg><span>Pause</span></button></div>
   <div class="rul" aria-hidden="true"><span class="tlab"></span><div class="lane"><div class="track" id="t0"></div></div></div>
   <div class="trk"><span class="tlab"><span class="ic2"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg><svg viewBox="0 0 16 16"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="tn">V2</span><span class="nm">Tools</span></span><div class="lane"><div class="track" id="t2"></div></div></div>
   <div class="trk"><span class="tlab"><span class="ic2"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg><svg viewBox="0 0 16 16"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="tn tgt">V1</span><span class="nm">Skills</span></span><div class="lane"><div class="track" id="t1"></div></div></div>
@@ -565,7 +573,7 @@ dialog.lb .x{background:rgba(255,255,255,.9);color:var(--ink)}
 .wrole{position:absolute;z-index:1;top:clamp(22px,2.4vw,34px);right:clamp(22px,2.4vw,34px);margin:0;text-align:right;display:flex;flex-direction:column;gap:2px;font-size:13px;opacity:.9}.wrole b{font-weight:700;font-size:14px}
 .wa{position:absolute;z-index:1;right:clamp(22px,2.4vw,34px);bottom:clamp(22px,2.4vw,34px);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;font-size:20px;transition:transform .4s}
 .wr:hover .wa{transform:rotate(45deg) scale(1.08)}
-@media(max-width:760px){.wl{grid-template-columns:1fr}.wr{min-height:320px}.wm2{max-width:none;padding-right:60px}}
+@media(max-width:760px){.wl{grid-template-columns:1fr}.wr{min-height:0;padding:22px 22px 24px}.wm2{order:2;max-width:none;margin-top:18px;padding-right:64px}.wt{white-space:normal;font-size:clamp(34px,10vw,44px)}.wrole{order:1;position:static;text-align:left;margin:58px 0 0;font-size:13px}.wrole b{font-size:15px}.wa{width:46px;height:46px}.wr .art{opacity:.12}}
 #grid .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #grid .cv{aspect-ratio:16/10}
 @media(max-width:700px){#grid .grid{grid-template-columns:1fr}}
@@ -801,7 +809,7 @@ dialog.case::backdrop{background:rgba(20,18,18,.55);backdrop-filter:blur(4px)}
 <section class="recs" id="recs" aria-labelledby="recsH">
   <div class="rhead">
     <h2 class="h2" id="recsH">What people <em>are saying</em></h2>
-    <a class="rli" href="https://www.linkedin.com/in/tiffany-aziz/" target="_blank" rel="noopener"><img src="logos/linkedin.png" alt="" width="20" height="20">5 recommendations on LinkedIn ↗</a>
+    <a class="rli" href="https://www.linkedin.com/in/tiffany-aziz/" target="_blank" rel="noopener"><img src="logos/linkedin.png" alt="" width="20" height="20">6 recommendations on LinkedIn ↗</a>
   </div>
   <div class="rrow" id="rrow"><article class="rc" style="--r:-2deg">
       <span class="rq" aria-hidden="true">“</span>
@@ -809,6 +817,12 @@ dialog.case::backdrop{background:rgba(20,18,18,.55);backdrop-filter:blur(4px)}
       <p class="rb">We worked together to bring campaigns to life, joining the dots between social content and PR campaigns. Once the content was live, Tiff made sure to report on the analytics, providing suggestions and pivots to improve future activations. She&#x27;s a constant friendly face, and was sure to make multiple connections within the team - no easy feat for a remote company! I&#x27;d recommend Tiff to teams looking for a dynamic, creative and forward thinking social content specialist.</p>
       <button class="rmore" type="button" aria-expanded="false">Read more</button>
       <footer class="rf"><span class="rav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span><b>PR &amp; Campaign Manager</b></span></footer>
+    </article><article class="rc" style="--r:2deg">
+      <span class="rq" aria-hidden="true">“</span>
+      <p class="rh">She easily adapted her visual approach for different audiences while writing sharp, on-brand copy.</p>
+      <p class="rb">During my time as a Content Writer at TrustedHousesitters, I had the pleasure of working closely with Tiffany. She brought creativity and enthusiasm to every project, stayed on top of social and industry trends, and was always generous in sharing useful insights with the team. We collaborated frequently on promoting our blog content across social channels, which is where her talents and industry awareness really shone. From video to carousels and static assets, Tiffany easily adapted her visual approach for different audiences while writing sharp, on-brand copy. Her ability to produce high-quality assets in a fast-paced environment - paired with her strong grasp of content strategy and her friendly, personable nature - made her a joy to work with.</p>
+      <button class="rmore" type="button" aria-expanded="false">Read more</button>
+      <footer class="rf"><span class="rav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span><b>Web Content Writer</b></span></footer>
     </article><article class="rc" style="--r:1.5deg">
       <span class="rq" aria-hidden="true">“</span>
       <p class="rh">Any company would be lucky to have Tiff.</p>
@@ -912,7 +926,7 @@ const PROJECTS = [
     {q:"Overtourism, with our Head of ESG", u:"https://www.instagram.com/p/DbBpLlPEm25/", meta:"Jul 2026 · Carousel (blog share)", imgs:["brands/ths/ot1.jpg","brands/ths/ot2.jpg","brands/ths/ot3.jpg","brands/ths/ot4.jpg","brands/ths/ot5.jpg"], m:[["67,161","views"],["26,617","reach"],["378","engagements"],["29","saves"],["20","shares"],["15","LikeShop clicks"]], why:"I turned a long-form blog into a social-first carousel, and it was our best ManyChat comment-to-DM prompt that month."},
     {pin:1, q:"So… how does TrustedHousesitters work?", u:"https://www.instagram.com/p/DdWQKwEjjFO/", imgs:["brands/ths/how1.jpg","brands/ths/how2.jpg","brands/ths/how3.jpg","brands/ths/how4.jpg","brands/ths/how5.jpg","brands/ths/how6.jpg"], m:[["108","engagements"],["39","profile visits"],["12","bio link clicks"],["Best","engagement rate of the series"]], why:"Built around the exact search phrase “how does TrustedHousesitters work”."}
   ],
-heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","brands/ths3.jpg","brands/ths4.jpg"], logo:"logos/ths-icon.gif", wordmark:"logos/ths-wordmark.png", ig:[{k:"Post",u:"https://www.instagram.com/p/DdWQKwEjjFO/"},{k:"Post",u:"https://www.instagram.com/p/DdY0gnLjp54/"},{k:"Post",u:"https://www.instagram.com/p/DdboN0gDskJ/"},{k:"Reel",u:"https://www.instagram.com/reel/DZsdJsuu3HE/"},{k:"Reel",u:"https://www.instagram.com/reel/DctTVDKIiD4/"},{k:"Reel",u:"https://www.instagram.com/reel/DZNPOXIAQ9o/"},{k:"Post",u:"https://www.instagram.com/p/DZVL3cfiKB3/"},{k:"Reel",u:"https://www.instagram.com/reel/DaBWLavOjhr/"},{k:"Post",u:"https://www.instagram.com/p/DaN0p78lodx/"},{k:"Post",u:"https://www.instagram.com/p/DbBpLlPEm25/"},{k:"Post",u:"https://www.instagram.com/p/Db8HVGDnRqu/"},{k:"Post",u:"https://www.instagram.com/p/Db_BHztiiHO/"},{k:"Reel",u:"https://www.instagram.com/reel/DdeSTZVk2NE/"},{k:"Post",u:"https://www.instagram.com/p/Dcf2AVZnAwB/"},{k:"Post",u:"https://www.instagram.com/p/DdqhBtZkzXQ/"},{k:"Reel",u:"https://www.instagram.com/reel/DWZOzhMjO2t/"},{k:"Reel",u:"https://www.instagram.com/reel/DVGV8QxDC9d/"},{k:"Reel",u:"https://www.instagram.com/reel/DZ0VTunOXLm/"},{k:"Reel",u:"https://www.instagram.com/reel/DZqMs9FugQ_/"},{k:"Reel",u:"https://www.instagram.com/reel/DZvPZmPuZ6G/"},{k:"Reel",u:"https://www.instagram.com/reel/DY7erBoOgTk/"},{k:"Reel",u:"https://www.instagram.com/reel/DY4vywWKXDi/"},{k:"Paid ad",u:"https://www.instagram.com/reel/DXwid2auBLB/"},{k:"Paid ad",u:"https://www.instagram.com/reel/DYM_kh3D_An/"}], stats:[["15–20","videos a week at peak"], ["2×","Instagram views, Apr → Aug"], ["8,396","new Instagram followers in July"], ["+116%","Facebook reach in July"]], svc:["Short-form video","Campaign briefs","Remote creative direction","Paid social creative","Mentoring"], handles:[["Instagram","@trustedhousesitters","https://www.instagram.com/trustedhousesitters/"],["TikTok","@trusted.housesitters","https://www.tiktok.com/@trusted.housesitters"],["Facebook","TrustedHousesitters","https://www.facebook.com/TrustedHousesitters"]], keys:["TikTok, Reels & Shorts","Tentpole campaigns","9 featured videos"], cat:"ths", catL:"Social content specialist · Nov 2025 – 2026", c:"#123a66", t:"#fffdfa", pat:"dots", vid:true,
+heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","brands/ths3.jpg","brands/ths4.jpg"], logo:"logos/ths-icon.gif", wordmark:"logos/ths-wordmark.png", ig:[{k:"Post",u:"https://www.instagram.com/p/DdWQKwEjjFO/"},{k:"Post",u:"https://www.instagram.com/p/DdY0gnLjp54/"},{k:"Post",u:"https://www.instagram.com/p/DdboN0gDskJ/"},{k:"Reel",u:"https://www.instagram.com/reel/DZsdJsuu3HE/"},{k:"Reel",u:"https://www.instagram.com/reel/DctTVDKIiD4/"},{k:"Reel",u:"https://www.instagram.com/reel/DZNPOXIAQ9o/"},{k:"Post",u:"https://www.instagram.com/p/DZVL3cfiKB3/"},{k:"Reel",u:"https://www.instagram.com/reel/DaBWLavOjhr/"},{k:"Post",u:"https://www.instagram.com/p/DaN0p78lodx/"},{k:"Post",u:"https://www.instagram.com/p/DbBpLlPEm25/"},{k:"Post",u:"https://www.instagram.com/p/Db8HVGDnRqu/"},{k:"Post",u:"https://www.instagram.com/p/Db_BHztiiHO/"},{k:"Reel",u:"https://www.instagram.com/reel/DdeSTZVk2NE/"},{k:"Post",u:"https://www.instagram.com/p/Dcf2AVZnAwB/"},{k:"Post",u:"https://www.instagram.com/p/DdqhBtZkzXQ/"},{k:"Reel",u:"https://www.instagram.com/reel/DWZOzhMjO2t/"},{k:"Reel",u:"https://www.instagram.com/reel/DVGV8QxDC9d/"},{k:"Reel",u:"https://www.instagram.com/reel/DZ0VTunOXLm/"},{k:"Reel",u:"https://www.instagram.com/reel/DZqMs9FugQ_/"},{k:"Reel",u:"https://www.instagram.com/reel/DZvPZmPuZ6G/"},{k:"Reel",u:"https://www.instagram.com/reel/DY7erBoOgTk/"},{k:"Reel",u:"https://www.instagram.com/reel/DY4vywWKXDi/"},{k:"Paid ad",u:"https://www.instagram.com/reel/DXwid2auBLB/"},{k:"Paid ad",u:"https://www.instagram.com/reel/DYM_kh3D_An/"}], stats:[["15–20","videos a week at peak"], ["2×","Instagram views, Apr → Aug"], ["8,396","new Instagram followers in July"], ["+116%","Facebook reach in July"]], svc:["Short-form video","Campaign briefs","Remote creative direction","Paid social creative","Mentoring"], handles:[["Instagram","@trustedhousesitters","https://www.instagram.com/trustedhousesitters/"],["TikTok","@trusted.housesitters","https://www.tiktok.com/@trusted.housesitters"],["Facebook","TrustedHousesitters","https://www.facebook.com/TrustedHousesitters"]], keys:["TikTok, Reels & Shorts","Tentpole campaigns","Paid social"], cat:"ths", catL:"Social content specialist · Nov 2025 – 2026", c:"#123a66", t:"#fffdfa", pat:"dots", vid:true,
    d:"Organic social for a global pet and travel community.",
    ov:"",
    parts:[
@@ -1147,12 +1161,13 @@ const a1 = [520, 380, 640, 300, 560].map((w, i) => wave(w, i + 1)).join("");
 $("#t1").innerHTML = `<span class="sr">Skills: ${SK.join(", ")}.</span>` + v1 + v1; $("#t2").innerHTML = `<span class="sr">Tools: ${TL.join(", ")}.</span>` + v2 + v2; $("#t3").innerHTML = a1 + a1;
 { const tw = 150 * 24, sec = n => `00:00:${String(Math.floor(n / 30) % 60).padStart(2, "0")}:${String(n % 30).padStart(2, "0")}`;
   const tk = `<span class="ticks" style="width:${tw}px">${Array.from({length: 24}, (_, k) => `<span style="left:${k * 150}px">${sec(k * 45)}</span>`).join("")}</span>`; $("#t0").innerHTML = tk + tk; }
-const anims = [];
+const anims = []; let userPaused = false;
 const PXS = 70; // timeline speed, px per second
 function buildTL() {
   anims.forEach(a => a.cancel()); anims.length = 0;
   if (RM || !$("#t1").animate) return;
   ["#t0", "#t1", "#t2", "#t3"].forEach(id => { const el = $(id), half = el.scrollWidth / 2; anims.push(el.animate([{transform: "translateX(0)"}, {transform: `translateX(${-half}px)`}], {duration: half / PXS * 1000, iterations: Infinity})); });
+  if (userPaused) anims.forEach(a => a.pause());
 }
 const placePH = () => { $(".ph2").style.top = $(".tl .rul").offsetTop + "px"; }; placePH(); addEventListener("resize", placePH);
 /* tool pop-ups */
@@ -1165,13 +1180,16 @@ const placePH = () => { $(".ph2").style.top = $(".tl .rul").offsetTop + "px"; };
     tip.classList.toggle("tap", !!tap);
     const r = el.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - 300, Math.max(12, r.left + r.width / 2 - 140)) + "px"; tip.style.top = (r.top - 12) + "px";
     tip.classList.remove("on"); void tip.offsetWidth; tip.classList.add("on"); };
-  const hide = () => { if (cur && TOUCH) anims.forEach(a => a.play()); cur = null; tip.classList.remove("on", "tap"); };
+  const hide = () => { if (cur && TOUCH && !userPaused) anims.forEach(a => a.play()); cur = null; tip.classList.remove("on", "tap"); };
   $$(".clip.v2").forEach(el => { el.addEventListener("mouseenter", () => { if (!TOUCH) show(el); }); el.addEventListener("mouseleave", () => { if (!TOUCH) hide(); }); el.addEventListener("focus", () => { if (!TOUCH) show(el); }); el.addEventListener("blur", () => { if (!TOUCH) hide(); });
     el.addEventListener("click", e => { if (!TOUCH) return; e.preventDefault(); e.stopPropagation(); if (cur === el) { hide(); return; } anims.forEach(a => a.pause()); show(el, true); }); });
   document.addEventListener("click", e => { if (TOUCH && cur && !tip.contains(e.target)) hide(); });
-  const tlEl = $(".tl"); tlEl.addEventListener("mouseenter", () => anims.forEach(a => a.pause())); tlEl.addEventListener("mouseleave", () => anims.forEach(a => a.play()));
+  const tlEl = $(".tl"); tlEl.addEventListener("mouseenter", () => anims.forEach(a => a.pause())); tlEl.addEventListener("mouseleave", () => { if (!userPaused) anims.forEach(a => a.play()); });
   addEventListener("scroll", hide, {passive: true});
 }
+{ const pp = $(".tlpp"); if (RM) pp.hidden = true;
+  pp.addEventListener("click", e => { e.stopPropagation(); userPaused = !userPaused; anims.forEach(a => userPaused ? a.pause() : a.play());
+    pp.setAttribute("aria-pressed", userPaused); pp.setAttribute("aria-label", userPaused ? "Play the timeline" : "Pause the timeline"); pp.querySelector("span").textContent = userPaused ? "Play" : "Pause"; }); }
 buildTL(); let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(buildTL, 200); });
 /* timecode + highlight clip under the playhead */
 { const tc = $("#tc"), ph = $(".ph2"), tlS = $(".tl"); let vis = false, t0 = 0, last = performance.now();
@@ -1180,7 +1198,7 @@ buildTL(); let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = 
   (function tick(now) {
     const dt = now - last; last = now;
     if (vis) {
-      t0 += dt * (RM ? 1 : (anims[0] ? anims[0].playbackRate : 1));
+      t0 += dt * (RM ? 1 : (anims[0] && anims[0].playState === "running" ? 1 : 0));
       const f = Math.floor(t0 / 1000 * 30), ff = f % 30, sec = Math.floor(f / 30), p2 = n => String(n).padStart(2, "0");
       tc.textContent = `00:${p2(Math.floor(sec / 60) % 60)}:${p2(sec % 60)}:${p2(ff)}`;
       const x = ph.getBoundingClientRect().left;
@@ -1387,7 +1405,7 @@ function renderBrand(i) {
   const parts = p.parts ? p.parts : (p.did ? [{h: "What I did", did: p.did, res: p.res}] : []);
   const vids = (p.ig || []).map((v, j) => `<a class="bpv ig${v.k === "Paid ad" ? " paid" : ""}" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="plat">${SOC.Instagram}</span><span class="pl">${PLAY}</span><b>${esc(v.k)} ${pad(j + 1)}</b><small>Watch on Instagram ↗</small></a>`).join("") + (p.vids || []).map(v => `<a class="bpv" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="plat">${SOC.TikTok}</span><span class="pl">${PLAY}</span><b>${esc(v.t)}</b><small>${esc(v.d)} · Watch on TikTok ↗</small></a>`).join("") + (p.clips || []).map(c => `<div class="bpv"><video src="${esc(c.src)}" muted loop playsinline autoplay preload="metadata"></video><b>${esc(c.t || "")}</b></div>`).join("");
   bp.style.setProperty("--c", p.c); bp.style.setProperty("--t", p.t);
-  bp.dataset.theme = p.theme || "";
+  if (p.theme) bp.dataset.theme = p.theme; else bp.removeAttribute("data-theme");
   bp.innerHTML = `<div class="bpbar"><button class="bpback" type="button">← All brands</button><span class="bpcount">${pad(k + 1)} / ${pad(list.length)}</span></div>
   <header class="bphero${p.pics ? " haspics" : ""}" style="background:${p.heroC || p.c};color:${p.heroT || p.t}">
     ${p.pics ? `<div class="bpcol" aria-hidden="true">${p.pics.map((u, j) => `<figure class="bpph" style="--k:${j}"><img src="${u}" alt=""></figure>`).join("")}</div><span class="bpglow"></span>` : `<span class="art art-${p.cat}" aria-hidden="true" style="color:${p.t}">${ART[p.cat] || ""}</span>`}
@@ -1407,7 +1425,7 @@ function renderBrand(i) {
   <div class="bpbody">
     ${(p.stats || []).length && !p.results ? `<div class="bpst">${p.stats.map((x, j) => `<div class="bps" style="--k:${j}"><b data-n="${esc(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : ""}
     ${p.featured ? `<section class="bpwork fxsec"><h2>Featured <em>work</em></h2><p class="sub">Hover or tap the chart icon on a post to see its numbers.</p><div class="fxgrid">${p.featured.filter(c => !c.imgs).map((c, j) => fxCard(c, "fxf" + j)).join("")}</div><div class="fxpair">${p.featured.filter(c => c.imgs).map((c, j) => fxCard(c, "fxp" + j)).join("")}</div></section>` : ""}
-    ${p.results ? `<section class="bpwork fxres"><h2>The <em>wins</em></h2>${(p.stats || []).length ? `<div class="bpst">${p.stats.map((x, j) => `<div class="bps" style="--k:${j}"><b data-n="${esc(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : ""}<div class="wins">${parts.map((q, j) => `<article class="win"><span class="wn">${pad(j + 1)}</span><h3>${esc(q.h)}</h3><p>${esc(q.w || q.res)}</p>${q.u ? `<a class="wl" href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.ul || "Have a look")} ↗</a>` : ""}</article>`).join("")}</div>${p.systems ? `<p class="bplab fxsys">Systems I built</p><ul class="fxchips">${p.systems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>` : (parts.length ? `<div class="bpparts" style="--ac:${p.heroC || "#1f3a6e"};--acs:${p.heroC ? p.heroC + "14" : "#e8eef8"}">${parts.map(q => `<article class="bppart${q.res ? "" : " nores"}"><div class="pm"><h3>${esc(q.h)}</h3><p>${esc(q.did)}</p></div>${q.res ? `<p class="res">${esc(q.res)}</p>` : ""}</article>`).join("")}</div>` : "")}
+    ${p.results ? `<section class="bpwork fxres"><h2>The <em>wins</em></h2>${(p.stats || []).length ? `<div class="bpst">${p.stats.map((x, j) => `<div class="bps" style="--k:${j}"><b data-n="${esc(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : ""}<div class="wins">${parts.map((q, j) => `<article class="win"><span class="winn">${pad(j + 1)}</span><h3>${esc(q.h)}</h3><p>${esc(q.w || q.res)}</p>${q.u ? `<a class="winl" href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.ul || "Have a look")} ↗</a>` : ""}</article>`).join("")}</div>${p.systems ? `<p class="bplab fxsys">Systems I built</p><ul class="fxchips">${p.systems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>` : (parts.length ? `<div class="bpparts" style="--ac:${p.heroC || "#1f3a6e"};--acs:${p.heroC ? p.heroC + "14" : "#e8eef8"}">${parts.map(q => `<article class="bppart${q.res ? "" : " nores"}"><div class="pm"><h3>${esc(q.h)}</h3><p>${esc(q.did)}</p></div>${q.res ? `<p class="res">${esc(q.res)}</p>` : ""}</article>`).join("")}</div>` : "")}
     ${vids && !p.featured ? `<section class="bpwork"><h2>The <em>work</em></h2><p class="sub">${p.vids ? "My best Instagram and TikTok work. Tap any one to watch it." : "A few of my favourites."}</p><div class="bpvids">${vids}</div></section>` : ""}
     <nav class="bpnext" aria-label="More brands"><button type="button" data-go="${list[(k - 1 + list.length) % list.length]}"><small>← Previous</small><b>${esc(prev.n)}</b></button><button type="button" class="nx" data-go="${list[(k + 1) % list.length]}"><small>Next →</small><b>${esc(next.n)}</b></button></nav>
   </div>`;

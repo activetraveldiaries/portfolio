@@ -353,7 +353,7 @@ a.clip{text-decoration:none;cursor:pointer}
     <div>
       
       <h2 class="h3 split" id="aboutH">Hi, I'm <em>Tiff.</em></h2>
-      <p class="bio rv">Four countries, more dogs than I can count and a camera roll that's mostly B-roll. I started out leading fitness classes and running health workshops, and somewhere along the way the storytelling became my favourite part. Now I make short-form content that makes people want to move, explore and feel part of something. My rule is simple: if it wouldn't stop my scroll, it doesn't get posted.</p>
+      <p class="bio rv">Four countries, more dogs than I can count and a camera roll that's mostly B-roll. I started out leading fitness classes and running health workshops, and somewhere along the way the editing became my favourite part. Now I'm the one behind the cut, shaping short-form videos that make people want to move, explore and feel part of something. My rule is simple: if the first second doesn't hook me, it goes back on the timeline.</p>
       <div class="stories rv" id="stories">
         <p class="hlab">Story highlights · how I work</p>
         <div class="hls" role="tablist" aria-label="How I work">
@@ -447,6 +447,7 @@ dialog.lb .x{background:rgba(255,255,255,.9);color:var(--ink)}
 @media(max-width:800px){.whead{grid-template-columns:1fr}}
 .card{position:relative}
 .wl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.wl>li:last-child:nth-child(odd){grid-column:1/-1}
 .wr{position:relative;display:flex;flex-direction:column;min-height:clamp(340px,30vw,440px);padding:clamp(22px,2.4vw,34px);border-radius:28px;background:var(--c);color:var(--t);overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .wr:hover,.wr:focus-within{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -28px rgba(18,58,102,.55)}
 .wr::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.12));pointer-events:none}
@@ -1015,7 +1016,7 @@ heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","bra
    d:"Social for youth athlete programmes in Cambridge, Canada.", role:"Led content strategy for youth athlete programmes and sports campaigns, creating reels, tutorials and athlete highlights, and using analytics to refine reach.",
    ov:"Next Level Performance Training blends high-performance coaching with community support, helping athletes at every stage move better, train smarter and feel stronger.", br:"Show what the programmes are like and reach more young athletes and parents.",
    did:"Led content strategy for youth athlete programmes and sports campaigns, and created reels, tutorials and athlete highlights, using analytics to refine reach.", res:""},
-  {n:"Bakes by Adela", a:"Bakes", b:"by Adela", direct:"https://www.instagram.com/bakesbyadela/", keys:["Instagram"], cat:"bba", catL:"Freelance content editing · Nov 2026 – Present", c:"#123a66", t:"#fffdfa", pat:"rings",
+  {n:"Bakes by Adela", hide:true, a:"Bakes", b:"by Adela", direct:"https://www.instagram.com/bakesbyadela/", keys:["Instagram"], cat:"bba", catL:"Freelance content editing · Nov 2026 – Present", c:"#123a66", t:"#fffdfa", pat:"rings",
    d:"Social content for a baking brand.", role:"Freelance content editing.",
    ov:"I'm currently creating content for Bakes by Adela on Instagram.", br:"", did:"", res:"", soon:true,
    link:{href:"https://www.instagram.com/bakesbyadela/", label:"See it on Instagram ↗"}},
@@ -1045,6 +1046,7 @@ heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","bra
    svc:["Content creation","Community management","Client engagement","Social media support","Intake specialist"],
    handles:[["Instagram","@sydfitpersonal","https://www.instagram.com/sydfitpersonal/"],["Website","sydfithealth.ca","https://sydfithealth.ca"]], br:"", did:"", res:""}
 ];
+for (let i = PROJECTS.length; i--;) if (PROJECTS[i].hide) PROJECTS.splice(i, 1);
 
 /* newest first, alternating colours */
 { const ORDER = ["bba", "ths", "atd", "nlpt", "cc", "syd"], BLUE = {c: "#123a66", t: "#fffdfa"}, CREAM = {c: "#f3ede3", t: "#123a66"};

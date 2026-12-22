@@ -829,8 +829,8 @@ dialog.case::backdrop{background:rgba(20,18,18,.55);backdrop-filter:blur(4px)}
 .ibar .fld{flex:1;border:1px solid #d1d1d6;border-radius:99px;padding:7px 8px 7px 14px;display:flex;align-items:center;justify-content:space-between;font:15px/1 -apple-system,Inter,sans-serif;color:#b0b0b5}
 .ibar .snd{width:26px;height:26px;border-radius:50%;background:#0a7cff;display:grid;place-items:center}.ibar .snd svg{width:14px;fill:#fff}
 .home{width:130px;height:5px;border-radius:3px;background:#000;margin:4px auto 9px}
-@media(max-width:1000px){.chat{position:relative;top:0;margin-top:20px}.scr{height:620px}}
-@media(max-width:420px){.iph{transform:none;border-radius:50px;padding:10px}.scr{border-radius:40px;height:600px}}
+@media(max-width:1000px){.chat{position:relative;top:0;margin-top:20px}.scr{height:700px}}
+@media(max-width:420px){.iph{transform:none;border-radius:50px;padding:10px}.scr{border-radius:40px;height:740px}}
 @media(max-width:560px){.rbig{aspect-ratio:4/3}.playb{top:38%}}
 </style>
 
@@ -1574,13 +1574,16 @@ chips.addEventListener("click", async e => {
   const c = e.target.closest(".chip"); if (!c || busy) return;
   if (c.hasAttribute("data-reset")) { used.clear(); renderChips(); return; }
   const i = +c.dataset.q; used.add(i); busy = true; chips.innerHTML = "";
-  msgs.querySelectorAll(".dlv").forEach(d => d.remove()); bubble(esc(QA[i][0]), "u"); const dl = document.createElement("div"); dl.className = "dlv"; dl.textContent = "Delivered"; msgs.appendChild(dl); await wait(500); dl.textContent = "Read"; await wait(250); for (const [k, m] of [].concat(QA[i][1]).entries()) { if (k) await wait(250); await say(esc(m)); } busy = false; renderChips();
+  msgs.querySelectorAll(".dlv").forEach(d => d.remove()); bubble(esc(QA[i][0]), "u"); const dl = document.createElement("div"); dl.className = "dlv"; dl.textContent = "Delivered"; msgs.appendChild(dl); await wait(500); dl.textContent = "Read"; await wait(250); for (const [k, m] of [].concat(QA[i][1]).entries()) { if (k) await wait(250); await say(esc(m)); } busy = false; renderChips(); pinEnd();
 });
+function pinEnd() { msgs.style.scrollBehavior = "auto"; msgs.scrollTop = msgs.scrollHeight; msgs.style.scrollBehavior = ""; }
+if (window.ResizeObserver) new ResizeObserver(() => { if (!msgs.dataset.up) pinEnd(); }).observe(msgs);
+msgs.addEventListener("scroll", () => { const up = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight > 40; if (up) msgs.dataset.up = 1; else delete msgs.dataset.up; }, {passive: true});
 let chatStarted = false;
 async function startChat() {
   chatStarted = true; busy = true;
   for (const m of ["Hey there! 👋", "Hiring for video or social? You're in exactly the right place!", "Tap a question below and ask me anything!"]) { await say(esc(m)); await wait(350); }
-  busy = false; renderChips();
+  busy = false; renderChips(); pinEnd();
 }
 
 /* ===== slider ===== */

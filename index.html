@@ -814,6 +814,12 @@ dialog.case::backdrop{background:rgba(20,18,18,.55);backdrop-filter:blur(4px)}
 .b.u{background:#0a7cff;color:#fff;align-self:flex-end;border-bottom-right-radius:6px;transform-origin:100% 100%;margin-top:8px}
 .b.t+.b.u{margin-top:10px}.b.u+.b.t{margin-top:10px}
 .b a{color:inherit;font-weight:600}
+.tb{position:absolute;top:-14px;min-width:28px;height:28px;padding:0 5px;border-radius:14px;border:2px solid #fff;display:grid;place-items:center;font-size:14px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.12);animation:tbpop .45s cubic-bezier(.3,1.6,.5,1)}
+.b.u .tb{left:-12px;background:#e9e9eb}
+.b.t .tb{right:-12px;background:#0a7cff}
+.b.u.hastb{margin-top:18px}
+.b.t{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+@keyframes tbpop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1)}}
 .dlv{align-self:flex-end;font-size:11px;color:#8e8e93;margin:2px 4px 0;font-weight:500}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .typing{display:flex;gap:4px;padding:12px 14px}
@@ -823,7 +829,7 @@ dialog.case::backdrop{background:rgba(20,18,18,.55);backdrop-filter:blur(4px)}
 .chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:8px 12px 6px;min-height:46px;border-top:1px solid #f0f0f2}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid #0a7cff;color:#0a7cff;background:#fff;border-radius:99px;padding:7px 12px;font:600 13px/1.1 -apple-system,Inter,sans-serif;animation:pop .4s cubic-bezier(.3,1.5,.5,1);cursor:pointer}
-.chip:hover{background:#0a7cff;color:#fff}
+@media(hover:hover){.chip:hover{background:#0a7cff;color:#fff}}
 .ibar{display:flex;align-items:center;gap:8px;padding:4px 12px 10px}
 .ibar .plus{width:32px;height:32px;border-radius:50%;background:#e9e9eb;display:grid;place-items:center;color:#8e8e93;font-size:22px;line-height:1;flex:none}
 .ibar .fld{flex:1;border:1px solid #d1d1d6;border-radius:99px;padding:7px 8px 7px 14px;display:flex;align-items:center;justify-content:space-between;font:15px/1 -apple-system,Inter,sans-serif;color:#b0b0b5}
@@ -1561,7 +1567,10 @@ const QA = [
 ];
 let used = new Set(), busy = false;
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
-function bubble(html, who) { const b = document.createElement("div"); b.className = "b " + who; b.innerHTML = html; msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; }
+function bubble(html, who) { const b = document.createElement("div"); b.className = "b " + who; b.innerHTML = html; msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; return b; }
+const REACT = ["🙌", "📍", "🤝", "👀", "😊"];
+function tapback(b, e) { b.querySelector(".tb")?.remove(); const t = document.createElement("span"); t.className = "tb"; t.setAttribute("aria-label", "Reacted " + e); t.textContent = e; b.appendChild(t); b.classList.add("hastb"); }
+msgs.addEventListener("click", e => { const b = e.target.closest(".b.t"); if (!b || b.classList.contains("typing")) return; const t = b.querySelector(".tb"); if (t) { t.remove(); b.classList.remove("hastb"); } else tapback(b, "❤️"); });
 async function say(html) {
   if (!RM) { const t = document.createElement("div"); t.className = "b t typing"; t.setAttribute("aria-label", "Tiff is typing"); t.innerHTML = "<i></i><i></i><i></i>"; msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight; await wait(900); t.remove(); }
   bubble(html, "t");
@@ -1574,7 +1583,7 @@ chips.addEventListener("click", async e => {
   const c = e.target.closest(".chip"); if (!c || busy) return;
   if (c.hasAttribute("data-reset")) { used.clear(); renderChips(); return; }
   const i = +c.dataset.q; used.add(i); busy = true; chips.innerHTML = "";
-  msgs.querySelectorAll(".dlv").forEach(d => d.remove()); bubble(esc(QA[i][0]), "u"); const dl = document.createElement("div"); dl.className = "dlv"; dl.textContent = "Delivered"; msgs.appendChild(dl); await wait(500); dl.textContent = "Read"; await wait(250); for (const [k, m] of [].concat(QA[i][1]).entries()) { if (k) await wait(250); await say(esc(m)); } busy = false; renderChips(); pinEnd();
+  msgs.querySelectorAll(".dlv").forEach(d => d.remove()); const ub = bubble(esc(QA[i][0]), "u"); const dl = document.createElement("div"); dl.className = "dlv"; dl.textContent = "Delivered"; msgs.appendChild(dl); await wait(500); dl.textContent = "Read"; await wait(250); tapback(ub, REACT[i] || "❤️"); pinEnd(); await wait(450); for (const [k, m] of [].concat(QA[i][1]).entries()) { if (k) await wait(250); await say(esc(m)); } busy = false; renderChips(); pinEnd();
 });
 function pinEnd() { msgs.style.scrollBehavior = "auto"; msgs.scrollTop = msgs.scrollHeight; msgs.style.scrollBehavior = ""; }
 if (window.ResizeObserver) new ResizeObserver(() => { if (!msgs.dataset.up) pinEnd(); }).observe(msgs);
@@ -1582,7 +1591,7 @@ msgs.addEventListener("scroll", () => { const up = msgs.scrollHeight - msgs.scro
 let chatStarted = false;
 async function startChat() {
   chatStarted = true; busy = true;
-  for (const m of ["Hey there! 👋", "Hiring for video or social? You're in exactly the right place!", "Tap a question below and ask me anything!"]) { await say(esc(m)); await wait(350); }
+  for (const m of ["Hey there! 👋", "Hiring for video or social? You're in exactly the right place!", "Tap a question below and ask me anything! Tap my messages to ❤️ them"]) { await say(esc(m)); await wait(350); }
   busy = false; renderChips(); pinEnd();
 }
 

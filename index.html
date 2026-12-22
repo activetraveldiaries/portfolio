@@ -194,6 +194,14 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .wm{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-self:start}
 .wm i{width:8px;height:8px;border-radius:50%;background:var(--m3);animation:rec 1.6s steps(2) infinite}
 @keyframes rec{50%{opacity:.15}}
+.nl{position:relative}
+.mmenu{display:none}
+@media(max-width:900px){.mmenu{position:absolute;top:calc(100% + 10px);left:0;min-width:160px;background:#fffdfa;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);padding:6px;flex-direction:column;transform-origin:22px 0}
+.mmenu.on{display:flex;animation:mmIn .22s cubic-bezier(.3,1.4,.5,1)}
+.mmenu a{padding:11px 14px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.mmenu a+a{border-top:1px solid rgba(0,0,0,.06)}
+.mmenu a:active{background:rgba(0,0,0,.06)}}
+@keyframes mmIn{from{opacity:0;transform:scale(.85) translateY(-6px)}to{opacity:1;transform:none}}
 .links{display:flex;gap:30px}.links a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.01em;text-transform:none}.links a:hover{color:var(--m3)}
 .nlogo{justify-self:start;display:block;line-height:0}.nlogo img{height:44px;width:auto;transition:transform .3s}.nlogo:hover img{transform:rotate(-2deg) scale(1.04)}
 .nl{justify-self:start;display:flex;align-items:center;gap:clamp(20px,2.4vw,34px)}
@@ -212,7 +220,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:900px){.nav{grid-template-columns:1fr auto}}
 </style>
 <nav class="nav" id="nav" aria-label="Main">
-  <div class="nl"><a class="ncam" href="#top" aria-label="Back to top"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="15" rx="3.5"/><path d="M22.5 10.5l7-4v12l-7-4z"/><circle cx="7" cy="9.5" r="1.6" class="rec"/></svg></a><div class="links"><a href="#about">About</a><a href="#work">Brands</a><a href="#contact">Contact</a></div></div>
+  <div class="nl"><a class="ncam" href="#top" aria-label="Back to top"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="15" rx="3.5"/><path d="M22.5 10.5l7-4v12l-7-4z"/><circle cx="7" cy="9.5" r="1.6" class="rec"/></svg></a><div class="links"><a href="#about">About</a><a href="#work">Brands</a><a href="#contact">Contact</a></div><div class="mmenu" id="mmenu" role="menu"><a href="#about" role="menuitem">About</a><a href="#work" role="menuitem">Brands</a><a href="#contact" role="menuitem">Contact</a></div></div>
   <span aria-hidden="true"></span>
   <div class="nr"><span class="avail"><span class="dot"></span>Available for work</span><a class="pill" href="#contact">Let's talk ↗</a></div>
 </nav>
@@ -1655,6 +1663,20 @@ function frame(now) {
 if (RM) { $$(".rv,.split").forEach(el => el.classList.add("in")); pending = []; startChat(); }
 requestAnimationFrame(frame);
 }
+
+/* ===== mobile menu ===== */
+(() => {
+  const cam = document.querySelector(".ncam"), mm = document.getElementById("mmenu"), mq = matchMedia("(max-width:900px)");
+  if (!cam || !mm) return;
+  cam.setAttribute("aria-haspopup", "true"); cam.setAttribute("aria-expanded", "false");
+  const close = () => { mm.classList.remove("on"); cam.setAttribute("aria-expanded", "false"); };
+  cam.addEventListener("click", e => { if (!mq.matches) return; e.preventDefault(); const on = mm.classList.toggle("on"); cam.setAttribute("aria-expanded", on); cam.setAttribute("aria-label", on ? "Close menu" : "Open menu"); });
+  mm.addEventListener("click", e => { if (e.target.closest("a")) close(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".nl")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  addEventListener("scroll", () => { if (mm.classList.contains("on")) close(); }, {passive: true});
+  const lab = () => cam.setAttribute("aria-label", mq.matches ? "Open menu" : "Back to top"); lab(); mq.addEventListener("change", () => { close(); lab(); });
+})();
 </script>
 </body>
 </html>

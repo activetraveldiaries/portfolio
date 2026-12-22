@@ -1591,7 +1591,7 @@ msgs.addEventListener("scroll", () => { const up = msgs.scrollHeight - msgs.scro
 let chatStarted = false;
 async function startChat() {
   chatStarted = true; busy = true;
-  for (const m of ["Hey there! 👋", "Hiring for video or social? You're in exactly the right place!", "Tap a question below and ask me anything! Tap my messages to ❤️ them"]) { await say(esc(m)); await wait(350); }
+  for (const m of ["Hey there! 👋", "Hiring for video or social? You're in exactly the right place!", "Tap a question below and ask me anything!"]) { await say(esc(m)); await wait(350); }
   busy = false; renderChips(); pinEnd();
 }
 

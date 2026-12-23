@@ -935,6 +935,7 @@ dialog.case::backdrop{background:rgba(20,18,18,.55);backdrop-filter:blur(4px)}
 @media(max-width:560px){.sld{height:76px}.knob{width:60px;height:60px}.slab{padding-left:64px;font-size:16px}}
 footer{background:#0b2440;color:rgba(255,255,255,.65);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px var(--pad);font-size:13px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
+#mtoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:200;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#141212;color:#fff;font:500 14px/1.4 Inter,sans-serif;text-align:center;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;width:max-content;max-width:calc(100vw - 32px)}#mtoast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.csub{white-space:nowrap}}
 </style>
 </main>
@@ -1111,7 +1112,26 @@ $$(".emp").forEach(s => s.textContent = E);
 const cvEls = [...$$(".cvL")];
 if (CONTENT.CV_URL) cvEls.forEach(a => { a.href = CONTENT.CV_URL; a.target = "_blank"; a.rel = "noopener"; });
 else cvEls.forEach(a => { a.href = MAIL; a.removeAttribute("target"); a.textContent = "Ask for my CV ↗"; });
-function openMail() { const a = document.createElement("a"); a.href = MAIL; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
+function copyEmail() {
+  const t = CONTENT.EMAIL;
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(legacy); return; } } catch (e) {}
+  legacy();
+  function legacy() { try { const x = document.createElement("textarea"); x.value = t; x.setAttribute("readonly", ""); x.style.cssText = "position:fixed;top:-99px;opacity:0"; document.body.appendChild(x); x.select(); document.execCommand("copy"); x.remove(); } catch (e) {} }
+}
+function mailToast(msg) {
+  let t = document.getElementById("mtoast");
+  if (!t) { t = document.createElement("div"); t.id = "mtoast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.innerHTML = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 5000);
+}
+/* opens the visitor's email app; if nothing opens (e.g. Instagram's in-app browser), the address is already copied and we say so */
+function openMail(onFail) {
+  copyEmail();
+  let left = false; const h = () => { left = true; };
+  addEventListener("blur", h, {once: true}); document.addEventListener("visibilitychange", h, {once: true});
+  location.href = MAIL;
+  setTimeout(() => { removeEventListener("blur", h); if (!left && document.visibilityState === "visible") (onFail || (() => mailToast("Email copied: <b>" + CONTENT.EMAIL + "</b><br>Paste it into your email app")))(); }, 1400);
+}
+document.addEventListener("click", e => { const a = e.target.closest("a.mailto"); if (!a) return; e.preventDefault(); openMail(); });
 
 /* audio — only ever created from a click */
 let AC = null;
@@ -1636,8 +1656,8 @@ function setPos(x) {
 function complete() {
   done = true; sld.classList.add("spring", "done"); setPos(maxX());
   slab.textContent = "Opening your email…"; slab.style.opacity = 1; sld.setAttribute("aria-valuetext", "Opening your email");
-  beep(); openMail();
-  setTimeout(() => { done = false; sld.classList.remove("done"); slab.textContent = "Slide to contact me"; sld.setAttribute("aria-valuetext", "Slide to contact me"); setPos(0); setTimeout(() => sld.classList.remove("spring"), 600); }, 4000);
+  beep(); openMail(() => { slab.textContent = "Email copied ✓"; sld.setAttribute("aria-valuetext", "Email address copied"); mailToast("Email copied: <b>" + CONTENT.EMAIL + "</b><br>Paste it into your email app"); });
+  setTimeout(() => { done = false; sld.classList.remove("done"); slab.textContent = "Slide to contact me"; sld.setAttribute("aria-valuetext", "Slide to contact me"); setPos(0); setTimeout(() => sld.classList.remove("spring"), 600); }, 5500);
 }
 function release() { if (pos / maxX() > .82) complete(); else { sld.classList.add("spring"); setPos(0); setTimeout(() => sld.classList.remove("spring"), 600); } }
 knob.addEventListener("pointerdown", e => { if (done) return; dragging = true; sx = e.clientX - pos; knob.setPointerCapture(e.pointerId); sld.classList.remove("spring"); });

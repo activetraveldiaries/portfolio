@@ -960,7 +960,8 @@ const CONTENT = {
   CV_URL: "",                 // paste a share link to your CV PDF (e.g. Google Drive); empty = button scrolls to Contact
   EMPLOYER: "TrustedHousesitters",
   SHOWREEL_URL: "",           // YouTube or Vimeo link; empty = "coming soon"
-  HERO_VIDEOS: ["hero.mp4"],            // short muted clips for the header, e.g. ["hero1.mp4","hero2.mp4"]; they crossfade. Empty = slowly moving photo
+  HERO_VIDEOS: ["hero.mp4"],
+  HERO_VIDEOS_M: ["hero-m.mp4"],          // portrait cut for phones that keeps people in frame            // short muted clips for the header, e.g. ["hero1.mp4","hero2.mp4"]; they crossfade. Empty = slowly moving photo
   PHOTOS: [                   // stills gallery: files sit in the stills/ folder next to the page
     {src:"stills/travel.jpg", tag:"Travel", alt:"A cathedral and bell tower with a horse and carriage in the square", pos:"60% 50%"},
     {src:"stills/pets.jpg", tag:"Pets", alt:"Tiff crouching nose to nose with a golden retriever on the grass", pos:"45% 60%"},
@@ -1205,7 +1206,7 @@ function reveal() {
 }
 if (RM || !(CONTENT.HERO_VIDEOS || []).length) reveal();
 /* hero videos: crossfade between clips */
-const HV = CONTENT.HERO_VIDEOS || [];
+const HV = (matchMedia("(max-width:700px) and (orientation:portrait)").matches && (CONTENT.HERO_VIDEOS_M || []).length) ? CONTENT.HERO_VIDEOS_M : (CONTENT.HERO_VIDEOS || []);
 if (HV.length) {
   const box = document.querySelector(".hmedia"), dots = document.getElementById("vdots");
   const vids = HV.map((src, i) => { const v = document.createElement("video"); v.src = src; v.muted = true; v.playsInline = true; v.preload = i ? "metadata" : "auto"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); box.appendChild(v); return v; });

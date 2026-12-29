@@ -89,7 +89,10 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .fxm,.fxc{position:absolute;inset:0;width:100%;height:100%}
 .fxm{object-fit:cover}
 .fxc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.fxc::-webkit-scrollbar{display:none}
-.fxc img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.fxc img,.fxc video{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+@media(min-width:900px){.bp[data-theme="cc"] .fxpair{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:560px) and (max-width:899px){.bp[data-theme="cc"] .fxpair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fxpair .bpv.sq{aspect-ratio:1/1}
 .fxsh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,58,56,.45),transparent 22%,transparent 55%,rgba(2,58,56,.9))}
 .fx>.plat{z-index:2}.fx>b,.fx>small{z-index:2;pointer-events:none}
 .fx.paid::after,.fx.pin::after{z-index:3}
@@ -1073,15 +1076,21 @@ heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","bra
    results:1,
    parts:[
     {h:"Rec Centre comeback", w:"A walk-through reel inviting students back to the Rec Centre hit 5,368 views and 428 likes.", u:"https://www.instagram.com/reel/CivHQHBpl30/", ul:"Watch the reel"},
-    {h:"Health promotion workshops", w:"Ran health promotion workshops for students, both virtually and in person."},
+    {h:"Health promotion workshops", w:"Led workshops for students, virtually and in person, including Habit Change, Healthy Plate Creations and Healthy Snacks 101."},
     {h:"Fitness assessments", w:"Ran fitness assessments for staff and students."},
-    {h:"Programme promotion", w:"Promoted fitness classes, wellness programmes, drop-in sports and intramurals across campus."},
+    {h:"Fitness programmes", w:"Ran the Beginner Workout Guide and Run Your Best 5K programmes, and promoted fitness classes, drop-in sports and intramurals."},
     {h:"Educational campaigns", w:"Created educational health and wellness content with the marketing and communications teams."},
     {h:"Team leadership", w:"Led and mentored a team of health promoters."}
    ],
    featured:[
     {q:"Our recreation activities are back", u:"https://www.instagram.com/reel/CivHQHBpl30/", meta:"Sept 2022 · Reel", v:"brands/cc/rec.mp4", poster:"brands/cc/rec.jpg", pill:"5,368 views", m:[["5,368","views"],["428","likes"],["0","comments"]], why:"A first-person walk from the front doors into the Rec Centre, ending on everything students could sign up for."},
-    {q:"Come with us to the Rec Centre", u:"https://www.instagram.com/reel/CcBgvvRps6T/", meta:"Apr 2022 · Reel", v:"brands/cc/tour.mp4", poster:"brands/cc/tour.jpg", pill:"2,132 views", m:[["2,132","views"],["62","likes"],["0","comments"]], why:"A quick first-person tour from ping pong to basketball and volleyball, ending on one clear call to action: book your timeslot."}
+    {q:"Come with us to the Rec Centre", u:"https://www.instagram.com/reel/CcBgvvRps6T/", meta:"Apr 2022 · Reel", v:"brands/cc/tour.mp4", poster:"brands/cc/tour.jpg", pill:"2,132 views", m:[["2,132","views"],["62","likes"],["0","comments"]], why:"A quick first-person tour from ping pong to basketball and volleyball, ending on one clear call to action: book your timeslot."},
+    {q:"Health & Wellness Week workshops", sq:1, u:"https://www.instagram.com/p/CeMQSEkM8B5/", meta:"May 2022 · Carousel", imgs:["brands/cc/hw1.jpg","brands/cc/hw2.jpg","brands/cc/hw3.jpg","brands/cc/hw4.jpg"], m:[["3","workshops I led"],["68","likes"]], why:"I led all three workshops in this line-up, Habit Change, Healthy Plate Creations and Healthy Snacks 101, and created the campaign to fill them."},
+    {q:"Healthy Snacks 101 recipes", sq:1, u:"https://www.instagram.com/p/CZrcOUwrxot/", meta:"Feb 2022 · Carousel with video", imgs:["brands/cc/snack1.jpg","brands/cc/snack2.mp4","brands/cc/snack3.mp4","brands/cc/snack4.mp4"], m:[["3","recipe videos"],["22","likes"]], why:"Quick recipe videos from the Healthy Snacks 101 workshop I ran: veggie wraps, trail mix and overnight oats, so students could make them at home."},
+    {q:"Beginner Workout Guide", sq:1, u:"https://www.instagram.com/p/Cd8lztIOuHg/", meta:"May 2022 · Post", imgs:["brands/cc/bwg.jpg"], m:[["78","likes"],["2","comments"]], why:"Promoted the beginner workout programme I ran for students who were new to exercise."},
+    {q:"Run Your Best 5K", sq:1, u:"https://www.instagram.com/p/Cd_KpOgMJvs/", meta:"May 2022 · Post", imgs:["brands/cc/run5k.jpg"], m:[["51","likes"],["2","comments"]], why:"Promoted the 5K training programme I ran for beginner and intermediate runners."},
+    {q:"Create your healthy plate", sq:1, u:"https://www.instagram.com/p/CZhYAtjsA8a/", meta:"Feb 2022 · Post", imgs:["brands/cc/plate.jpg"], m:[["22","likes"]], why:"Promoted my Healthy Plate Creations workshop, where students learned how to build a well-balanced meal."},
+    {q:"New Year, New Me", sq:1, u:"https://www.instagram.com/p/CYZd2iDOobH/", meta:"Jan 2022 · Post", imgs:["brands/cc/nyny.jpg"], m:[["22","likes"]], why:"Promoted my Habit Change workshop on why New Year health resolutions are hard to start, and how to make them stick."}
    ],
    keys:["Student wellness","Educational campaigns","Instagram"], cat:"cc", catL:"Health promoter & content creator · Sept 2021 – Dec 2023", c:"#123a66", t:"#fffdfa",
    d:"Campus wellness content for a large college community.", role:"Created educational social content for health and wellness programmes with the marketing and communications teams, and led a team of health promoters.",
@@ -1470,9 +1479,9 @@ const SOC = {
 function fxCard(c, id) {
   const car = c.imgs && c.imgs.length > 1;
   const media = c.v ? `<video class="fxm" src="${esc(c.v)}" ${c.poster ? `poster="${esc(c.poster)}"` : ""} muted loop playsinline preload="metadata" aria-hidden="true"></video>`
-    : c.imgs ? `<div class="fxc">${c.imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>${car ? `<span class="fxd" aria-hidden="true">${c.imgs.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</span>` : ""}`
+    : c.imgs ? `<div class="fxc">${c.imgs.map(u => /\.mp4$/i.test(u) ? `<video src="${esc(u)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>` : `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>${car ? `<span class="fxd" aria-hidden="true">${c.imgs.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</span>` : ""}`
     : `<span class="pl">${PLAY}</span>`;
-  return `<article class="bpv fx${c.paid ? " paid" : ""}${c.pin ? " pin" : ""}${car ? " car" : ""}" aria-label="${esc(c.q)}">${media}<span class="plat">${SOC.Instagram}</span>${car ? `<span class="fxl">Carousel</span><button type="button" class="fxn prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fxn next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>` : ""}${c.pill ? `<span class="fxp">${esc(c.pill)}</span>` : ""}${c.u ? `<a class="fxo" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="View ${esc(c.q)} on Instagram" title="View on Instagram"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></svg></a>` : ""}<button type="button" class="fxi" aria-label="Show analytics for ${esc(c.q)}" aria-describedby="${id}" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button><div class="fxa" id="${id}"><p class="fxt"><b>${esc(c.q)}</b>${c.meta ? `<small>${esc(c.meta)}</small>` : ""}</p><p class="fxw"><span>Why it worked</span>${esc(c.why)}</p><dl>${c.m.map(x => `<div><dt>${esc(x[1])}</dt><dd data-v="${esc(x[0])}">${esc(x[0])}</dd></div>`).join("")}</dl></div></article>`;
+  return `<article class="bpv fx${c.sq ? " sq" : ""}${c.paid ? " paid" : ""}${c.pin ? " pin" : ""}${car ? " car" : ""}" aria-label="${esc(c.q)}">${media}<span class="plat">${SOC.Instagram}</span>${car ? `<span class="fxl">Carousel</span><button type="button" class="fxn prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fxn next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>` : ""}${c.pill ? `<span class="fxp">${esc(c.pill)}</span>` : ""}${c.u ? `<a class="fxo" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="View ${esc(c.q)} on Instagram" title="View on Instagram"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></svg></a>` : ""}<button type="button" class="fxi" aria-label="Show analytics for ${esc(c.q)}" aria-describedby="${id}" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button><div class="fxa" id="${id}"><p class="fxt"><b>${esc(c.q)}</b>${c.meta ? `<small>${esc(c.meta)}</small>` : ""}</p><p class="fxw"><span>Why it worked</span>${esc(c.why)}</p><dl>${c.m.map(x => `<div><dt>${esc(x[1])}</dt><dd data-v="${esc(x[0])}">${esc(x[0])}</dd></div>`).join("")}</dl></div></article>`;
 }
 const fxEase = (() => { const x1 = .2, y1 = .8, x2 = .2, y2 = 1, B = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
   return x => { let t = x; for (let n = 0; n < 8; n++) { const d = (B(t + 1e-4, x1, x2) - B(t, x1, x2)) / 1e-4; if (!d) break; t -= (B(t, x1, x2) - x) / d; t = Math.min(1, Math.max(0, t)); } return B(t, y1, y2); }; })();

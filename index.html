@@ -107,6 +107,14 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .fxflow .fxd{bottom:26px}
 .fxflow .fxi,.fxflow .fxo{bottom:10px}
 @media(max-width:559px){.fxflow .fx:not(.sq) .fxp{display:none}}
+.fxplay{display:none}
+.fx.hasv .fxplay{display:grid;position:absolute;z-index:2;left:50%;top:42%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.88);place-items:center;pointer-events:none;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);transition:opacity .25s,transform .25s}
+.fxplay svg{width:22px;height:22px;fill:var(--t6,#023a38);margin-left:3px}
+.fx.playing .fxplay,.fx.open .fxplay{opacity:0;transform:scale(.8)}
+.fxo[data-tip],.fxi[data-tip]{overflow:visible}
+.fxo[data-tip]::after,.fxi[data-tip]::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#141212;color:#fff;font:600 12px/1 var(--bf,Poppins),sans-serif;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .18s,transform .18s}
+@media(hover:hover){.fxo[data-tip]:hover::after,.fxi[data-tip]:hover::after,.fxo[data-tip]:focus-visible::after,.fxi[data-tip]:focus-visible::after{opacity:1;transform:none}}
+.fx.open .fxi[data-tip]::after{opacity:0!important}
 .fxpair .bpv.sq{aspect-ratio:1/1}
 .fxsh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,58,56,.45),transparent 22%,transparent 55%,rgba(2,58,56,.9))}
 .fx>.plat{z-index:2}.fx>b,.fx>small{z-index:2;pointer-events:none}
@@ -1507,9 +1515,9 @@ const SOC = {
 function fxCard(c, id) {
   const car = c.imgs && c.imgs.length > 1;
   const media = c.v ? `<video class="fxm" src="${esc(c.v)}" ${c.poster ? `poster="${esc(c.poster)}"` : ""} muted loop playsinline preload="metadata" aria-hidden="true"></video>`
-    : c.imgs ? `<div class="fxc">${c.imgs.map(u => /\.mp4$/i.test(u) ? `<video src="${esc(u)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>` : `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>${car ? `<span class="fxd" aria-hidden="true">${c.imgs.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</span>` : ""}`
+    : c.imgs ? `<div class="fxc">${c.imgs.map(u => /\.mp4$/i.test(u) ? `<video src="${esc(u)}" muted loop playsinline preload="metadata" aria-hidden="true"></video>` : `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>${car ? `<span class="fxd" aria-hidden="true">${c.imgs.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</span>` : ""}`
     : `<span class="pl">${PLAY}</span>`;
-  return `<article class="bpv fx${c.sq ? " sq" : ""}${c.paid ? " paid" : ""}${c.pin ? " pin" : ""}${car ? " car" : ""}" aria-label="${esc(c.q)}">${media}<span class="plat">${SOC.Instagram}</span>${car ? `<span class="fxl">Carousel</span><button type="button" class="fxn prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fxn next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>` : ""}${c.pill ? `<span class="fxp">${esc(c.pill)}</span>` : ""}${c.u ? `<a class="fxo" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="View ${esc(c.q)} on Instagram" title="View on Instagram"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></svg></a>` : ""}<button type="button" class="fxi" aria-label="Show analytics for ${esc(c.q)}" aria-describedby="${id}" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button><div class="fxa" id="${id}"><p class="fxt"><b>${esc(c.q)}</b>${c.meta ? `<small>${esc(c.meta)}</small>` : ""}</p><p class="fxw"><span>Why it worked</span>${esc(c.why)}</p><dl>${c.m.map(x => `<div><dt>${esc(x[1])}</dt><dd data-v="${esc(x[0])}">${esc(x[0])}</dd></div>`).join("")}</dl></div></article>`;
+  return `<article class="bpv fx${c.sq ? " sq" : ""}${c.paid ? " paid" : ""}${c.pin ? " pin" : ""}${car ? " car" : ""}" aria-label="${esc(c.q)}">${media}<span class="plat">${SOC.Instagram}</span>${car ? `<span class="fxl">Carousel</span><button type="button" class="fxn prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fxn next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>` : ""}${c.pill ? `<span class="fxp">${esc(c.pill)}</span>` : ""}<span class="fxplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>${c.u ? `<a class="fxo" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="View ${esc(c.q)} on Instagram" data-tip="View post"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></svg></a>` : ""}<button type="button" class="fxi" data-tip="See the numbers" aria-label="Show analytics for ${esc(c.q)}" aria-describedby="${id}" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button><div class="fxa" id="${id}"><p class="fxt"><b>${esc(c.q)}</b>${c.meta ? `<small>${esc(c.meta)}</small>` : ""}</p><p class="fxw"><span>Why it worked</span>${esc(c.why)}</p><dl>${c.m.map(x => `<div><dt>${esc(x[1])}</dt><dd data-v="${esc(x[0])}">${esc(x[0])}</dd></div>`).join("")}</dl></div></article>`;
 }
 const fxEase = (() => { const x1 = .2, y1 = .8, x2 = .2, y2 = 1, B = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
   return x => { let t = x; for (let n = 0; n < 8; n++) { const d = (B(t + 1e-4, x1, x2) - B(t, x1, x2)) / 1e-4; if (!d) break; t -= (B(t, x1, x2) - x) / d; t = Math.min(1, Math.max(0, t)); } return B(t, y1, y2); }; })();
@@ -1525,8 +1533,17 @@ function fxCount(c) {
 function initFx(root) {
   const cards = [...root.querySelectorAll(".fx")]; if (!cards.length) return;
   
-  const io = new IntersectionObserver(es => es.forEach(e => { const c = e.target, v = c.querySelector("video");
-    if (e.isIntersecting) { c.classList.add("in"); if (v && !RM) v.play().catch(() => {}); } else if (v) v.pause(); }), {root: bp, threshold: .35});
+  /* one video at a time: hover to play on desktop; on phones the post most in view plays, tap to pause */
+  const vids = c => [...c.querySelectorAll("video")], ratio = new Map();
+  const halt = c => { vids(c).forEach(v => v.pause()); c.classList.remove("playing"); };
+  const playC = c => { cards.forEach(o => { if (o !== c) halt(o); }); if (!c || RM) return; vids(c).forEach(v => v.play().catch(() => {})); c.classList.add("playing"); };
+  const pick = () => { if (!isTouch()) return; let best = null, br = .55; ratio.forEach((r, c) => { if (r > br && vids(c).length) { br = r; best = c; } }); if (best && !best._up) { if (!best.classList.contains("playing")) playC(best); } else if (!best) cards.forEach(halt); };
+  const io = new IntersectionObserver(es => { es.forEach(e => { const c = e.target; ratio.set(c, e.isIntersecting ? e.intersectionRatio : 0);
+    if (e.isIntersecting) c.classList.add("in"); else { halt(c); c._up = false; } }); pick(); }, {root: bp, threshold: [0, .35, .55, .75, 1]});
+  cards.forEach(c => { if (!vids(c).length) return; c.classList.add("hasv");
+    c.addEventListener("mouseenter", () => { if (!isTouch()) playC(c); });
+    c.addEventListener("mouseleave", () => { if (!isTouch()) halt(c); });
+    c.addEventListener("click", e => { if (!isTouch() || e.target.closest("button,a,.fxa")) return; if (c.classList.contains("playing")) { halt(c); c._up = true; } else { c._up = false; playC(c); } }); });
   const stop = c => { clearInterval(c._t); c._t = 0; };
   cards.forEach((c, j) => {
     c.style.setProperty("--k", j % 3); io.observe(c);

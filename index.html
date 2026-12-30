@@ -163,6 +163,16 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .fxsec+.fxres{margin-top:clamp(60px,7vw,100px)}
 .fxres .bpst{margin-bottom:16px}
 .wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ytrow{display:grid;grid-template-columns:256fr 81fr;gap:12px;margin-top:16px;max-width:860px}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;background:#0b2b2a;cursor:pointer;display:block}
+.yt.ytv{aspect-ratio:9/16}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.ytp{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .2s}
+.ytp svg{width:24px;height:24px;fill:var(--t2,#046361);margin-left:3px}
+.yt:hover .ytp{transform:scale(1.08)}
+.ytt{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font:600 13px/1.3 var(--bf,Poppins),sans-serif;text-align:left}
+.yt.on .ytp,.yt.on .ytt,.yt.on img{display:none}
+@media(max-width:860px){.ytrow{grid-template-columns:1fr}.yt.ytv{width:40%;justify-self:center}}@media(max-width:559px){.yt.ytv{width:62%}}
 .win .winl{margin-right:16px}
 @media(min-width:861px){.wins .win:last-child:nth-child(3n+1){grid-column:1/-1}}
 .win{position:relative;padding:22px 22px 24px;border-radius:22px;background:var(--t3,#e8eef8);color:var(--t6,var(--ink));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -1024,7 +1034,7 @@ heroC:"#046361", heroT:"#ffffff", pics:["brands/ths1.jpg","brands/ths2.jpg","bra
     {h:"Social SEO", w:"Pinned posts reached 4,000–4,600 each. City guides ranked in Google and AI Overviews.", did:"Built a “Seed & Suggest” social SEO system with our SEO team: search keywords turned into post angles, on-screen text and alt text, plus pinned posts answering the questions people were actually searching for.", res:"Pinned posts reached 4,000–4,600 each, and “So… how does TrustedHousesitters work?” drove 108 engagements, 39 profile visits and 12 bio link clicks. City guides went on to rank in Google, appear in AI Overviews and drive the most LikeShop clicks."},
     {h:"Remote-directed shoot", w:"Final campaign edits plus a multi-use asset bank for Organic, Paid and PR.", did:"Briefed and directed videographers remotely for two separate shoots: our \u201CLove at First Sit\u201D marketing campaign, and a PR travel summit in New York. Then edited the footage into final content. I also supported on-set production for the \u201CThere's No Place Like Home\u201D campaign.", res:"Final campaign edits, plus a multi-use asset bank for Organic, Paid and PR."},
     {h:"Ad-ready cuts", w:"Four ad cuts passed 800K impressions each, with the top cut reaching 3.9M.", did:"Made ad-ready edits and voiceover cuts with the Paid team, and planned organic content so it could be adapted for paid. Worked with Design and SEO on campaign visuals.", res:"Four ad cuts passed 800K impressions each, with the top cut reaching 3.9M (25% view-through vs a 21% benchmark) and \u201CJessica who?\u201D at 1.8M paid impressions (58% watched 3s+)."},
-    {h:"On set for brand campaigns", w:"Joined the briefing calls in the lead-up, then worked on set shooting behind-the-scenes content for two brand campaign films.", links:[["https://www.youtube.com/watch?v=aNbiNGCGfuc","Watch “The perfect match”"],["https://www.youtube.com/shorts/9hxzNsVKTGA","Watch “There’s no place like home”"]]}
+    {h:"On set for brand campaigns", w:"Joined the briefing calls in the lead-up, then worked on set shooting behind-the-scenes content for two brand campaign films.", yt:[["aNbiNGCGfuc","The perfect match. Just not the one you think.",0],["9hxzNsVKTGA","There\u2019s no place like home",1]]}
    ],
    role:"Owned short-form video across TikTok, Reels and Shorts, from campaign briefs and remote creative direction through to paid-ready cuts, while mentoring our Brand Assistant along the way.",
    vids:[
@@ -1572,7 +1582,7 @@ function renderBrand(i) {
   <div class="bpbody">
     ${(p.stats || []).length && !p.results ? `<div class="bpst">${p.stats.map((x, j) => `<div class="bps" style="--k:${j}"><b data-n="${esc(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : ""}
     ${p.featured ? `<section class="bpwork fxsec"><h2>Featured <em>work</em></h2><p class="sub">Hover or tap the chart icon on a post to see its numbers.</p>${p.flow ? `<div class="fxgrid fxflow">${p.featured.map((c, j) => fxCard(c, "fxf" + j)).join("")}</div>` : `<div class="fxgrid">${p.featured.filter(c => !c.imgs).map((c, j) => fxCard(c, "fxf" + j)).join("")}</div><div class="fxpair">${p.featured.filter(c => c.imgs).map((c, j) => fxCard(c, "fxp" + j)).join("")}</div>`}</section>` : ""}
-    ${p.results ? `<section class="bpwork fxres"><h2>The <em>wins</em></h2>${(p.stats || []).length ? `<div class="bpst">${p.stats.map((x, j) => `<div class="bps" style="--k:${j}"><b data-n="${esc(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : ""}<div class="wins">${parts.map((q, j) => `<article class="win"><span class="winn">${pad(j + 1)}</span><h3>${esc(q.h)}</h3><p>${esc(q.w || q.res)}</p>${q.u ? `<a class="winl" href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.ul || "Have a look")} ↗</a>` : ""}${(q.links || []).map(l => `<a class="winl" href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])} ↗</a>`).join("")}</article>`).join("")}</div>${p.systems ? `<p class="bplab fxsys">Systems I built</p><ul class="fxchips">${p.systems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>` : (parts.length ? `<div class="bpparts" style="--ac:${p.heroC || "#1f3a6e"};--acs:${p.heroC ? p.heroC + "14" : "#e8eef8"}">${parts.map(q => `<article class="bppart${q.res ? "" : " nores"}"><div class="pm"><h3>${esc(q.h)}</h3><p>${esc(q.did)}</p></div>${q.res ? `<p class="res">${esc(q.res)}</p>` : ""}</article>`).join("")}</div>` : "")}
+    ${p.results ? `<section class="bpwork fxres"><h2>The <em>wins</em></h2>${(p.stats || []).length ? `<div class="bpst">${p.stats.map((x, j) => `<div class="bps" style="--k:${j}"><b data-n="${esc(x[0])}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>` : ""}<div class="wins">${parts.map((q, j) => `<article class="win"><span class="winn">${pad(j + 1)}</span><h3>${esc(q.h)}</h3><p>${esc(q.w || q.res)}</p>${q.u ? `<a class="winl" href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.ul || "Have a look")} ↗</a>` : ""}${(q.links || []).map(l => `<a class="winl" href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])} ↗</a>`).join("")}${q.yt ? `<div class="ytrow">${q.yt.map(v => `<button type="button" class="yt${v[2] ? " ytv" : ""}" data-yt="${esc(v[0])}" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg" alt="" loading="lazy"><span class="ytp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ytt">${esc(v[1])}</span></button>`).join("")}</div>` : ""}</article>`).join("")}</div>${p.systems ? `<p class="bplab fxsys">Systems I built</p><ul class="fxchips">${p.systems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>` : (parts.length ? `<div class="bpparts" style="--ac:${p.heroC || "#1f3a6e"};--acs:${p.heroC ? p.heroC + "14" : "#e8eef8"}">${parts.map(q => `<article class="bppart${q.res ? "" : " nores"}"><div class="pm"><h3>${esc(q.h)}</h3><p>${esc(q.did)}</p></div>${q.res ? `<p class="res">${esc(q.res)}</p>` : ""}</article>`).join("")}</div>` : "")}
     ${vids && !p.featured ? `<section class="bpwork"><h2>The <em>work</em></h2><p class="sub">${p.vids ? "My best Instagram and TikTok work. Tap any one to watch it." : "A few of my favourites."}</p><div class="bpvids">${vids}</div></section>` : ""}
     <nav class="bpnext" aria-label="More brands"><button type="button" data-go="${list[(k - 1 + list.length) % list.length]}"><small>← Previous</small><b>${esc(prev.n)}</b></button><button type="button" class="nx" data-go="${list[(k + 1) % list.length]}"><small>Next →</small><b>${esc(next.n)}</b></button></nav>
   </div>`;
@@ -1744,6 +1754,15 @@ requestAnimationFrame(frame);
   addEventListener("scroll", () => { if (mm.classList.contains("on")) close(); }, {passive: true});
   const lab = () => cam.setAttribute("aria-label", mq.matches ? "Open menu" : "Back to top"); lab(); mq.addEventListener("change", () => { close(); lab(); });
 })();
+
+/* ===== YouTube players: load only when clicked ===== */
+document.addEventListener("click", e => {
+  const b = e.target.closest(".yt[data-yt]"); if (!b || b.classList.contains("on")) return;
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+  f.title = b.getAttribute("aria-label").replace(/^Play /, ""); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  b.appendChild(f); b.classList.add("on");
+});
 </script>
 </body>
 </html>
